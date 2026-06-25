@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
 
-import { 
-  View, 
-  Text, 
+import {
+  View,
+  Text,
   StyleSheet,
-  TouchableOpacity 
+  TouchableOpacity
 } from 'react-native';
 
 import { Feather } from '@expo/vector-icons';
 
 import { MotiView, AnimatePresence, MotiText } from 'moti';
 
+import { useTheme } from '../../theme/ThemeContext';
 import type { Account } from '../../types';
 
 export default function Movements( { item }: { item: Account } ) {
+  const { colors } = useTheme();
   const [showValue, setShowValue] = useState(false);
 
   const handleItemPressed = () => {
@@ -21,19 +23,19 @@ export default function Movements( { item }: { item: Account } ) {
   };
 
   return (
-    <TouchableOpacity 
-      style={styles.container}
+    <TouchableOpacity
+      style={[styles.container, { borderBottomColor: colors.movementBorder }]}
       onPress={ () => handleItemPressed() }
     >
-      <Text style={styles.date}>{item.date}</Text>
+      <Text style={[styles.date, { color: colors.textMuted }]}>{item.date}</Text>
 
       <View style={styles.content}>
-        <Text style={styles.label}>{item.label}</Text>
+        <Text style={[styles.label, { color: colors.text }]}>{item.label}</Text>
 
         {showValue ? (
           <AnimatePresence exitBeforeEnter>
-            <MotiView 
-              style={item.type === 1 ? styles.value : styles.expense}
+            <MotiView
+              style={item.type === 1 ? [styles.value, { color: colors.income }] : [styles.expense, { color: colors.expense }]}
               from={{
                 translateX: 100,
               }}
@@ -50,8 +52,8 @@ export default function Movements( { item }: { item: Account } ) {
           </AnimatePresence>
         ) : (
           <AnimatePresence exitBeforeEnter>
-            <MotiView 
-              style={styles.skeleton}
+            <MotiView
+              style={[styles.skeleton, { backgroundColor: colors.skeleton }]}
               from={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ type: "timing" }}
@@ -70,7 +72,6 @@ const styles = StyleSheet.create({
     flex: 1,
     marginBottom: 24,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#c4c4c4',
   },
 
   content: {
@@ -81,7 +82,6 @@ const styles = StyleSheet.create({
   },
 
   date: {
-    color: '#c4c4c4',
     fontWeight: 'bold',
   },
 
@@ -92,13 +92,11 @@ const styles = StyleSheet.create({
 
   value: {
     fontSize: 16,
-    color: '#00ff00',
     fontWeight: 'bold',
   },
 
   expense: {
     fontSize: 16,
-    color: '#ff0000',
     fontWeight: 'bold',
   },
 
@@ -107,8 +105,6 @@ const styles = StyleSheet.create({
     marginTop: 6,
     width: 80,
     height: 10,
-    backgroundColor: '#c4c4c4',
     borderRadius: 8,
   },
-  
 });

@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-import { 
-  View, 
-  Text, 
-  ScrollView, 
+import {
+  View,
+  Text,
+  ScrollView,
 } from 'react-native';
 
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -11,6 +11,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { FlashList } from '@shopify/flash-list';
 import type { FlashListRef, ListRenderItem } from '@shopify/flash-list';
 
+import { useTheme } from '../../theme/ThemeContext';
 import styles from './styles';
 import type { Account } from '../../types';
 
@@ -50,14 +51,15 @@ const list = [
 ];
 
 export default function Home() {
+  const { colors } = useTheme();
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [loading, setLoading] = useState(true);
 
   const EmptyListMessage = () => {
     if (loading) {
-      return <Text>Carregando...</Text>;
+      return <Text style={{ color: colors.textSecondary }}>Carregando...</Text>;
     } else {
-      return <Text>Nenhuma movimentação encontrada</Text>;
+      return <Text style={{ color: colors.textSecondary }}>Nenhuma movimentação encontrada</Text>;
     }
   };
 
@@ -84,31 +86,28 @@ const gastos = accounts
 const saldo = entradas - gastos;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.backgroundSecondary }]}>
       <View style={styles.header}>
         <Header name="gastaopoupudo@gmail.com" />
 
         <Balance entradas={entradas} gastos={gastos} saldo={saldo} />
       </View>
 
-      <ScrollView 
+      <ScrollView
         style={styles.scrollArea}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>Últimas movimentações</Text>
-        
+        <Text style={[styles.title, { color: colors.titleColor, borderBottomColor: colors.titleBorder }]}>Últimas movimentações</Text>
+
         <View style={styles.list}>
           <FlashList<Account>
-            // ref={flashListRef}
             data={accounts}
             keyExtractor={ (item) => String(item.id) }
-            // horizontal={true}
-            // style={{ flexGrow: 0 }}
             showsVerticalScrollIndicator={false}
             renderItem={ ({ item }) => <Movements item={item} /> }
             ListEmptyComponent={ EmptyListMessage }
           />
-          <Text>Accounts: {accounts.length}</Text>
+          <Text style={{ color: colors.textSecondary }}>Accounts: {accounts.length}</Text>
         </View>
       </ScrollView>
     </View>
